@@ -1,0 +1,19 @@
+class Solution {
+    public int prefixConnected(String[] words, int k) {
+        int groups = 0;
+        if(words == null || words.length == 0) return groups;
+
+        Map<String, Integer> prefixCount = new HashMap<>();
+        for(String word: words){
+            if(word.length() < k) continue;
+            String prefix = word.substring(0, k);
+            prefixCount.put(prefix, prefixCount.getOrDefault(prefix, 0) + 1);
+        }
+
+        for(int n : prefixCount.values()){
+            if(n >= 2) groups++;
+        }
+
+        return groups;
+    }
+}
