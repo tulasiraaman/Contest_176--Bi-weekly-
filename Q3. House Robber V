@@ -1,0 +1,19 @@
+class Solution {
+    public long rob(int[] nums, int[] colors) {
+        int n = nums.length;
+        if(n == 0) return 0;
+
+        Map<Integer, Long> map = new HashMap<>();
+        map.put(0, (long) nums[0]);
+
+        for(int i = 1;i < n;i++){
+            if(colors[i] == colors[i-1]){
+                long currRob = nums[i] + (i > 1 ? map.get(i - 2) : 0);
+                map.put(i, Math.max(currRob, map.get(i-1)));
+            }else{
+                map.put(i, map.get(i - 1) + nums[i]);
+            }
+        }
+        return map.get(n - 1);
+    }
+}
